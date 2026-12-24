@@ -12,6 +12,7 @@ Python 3.11+; no dependencies for the current import demo.
 ```sh
 python -m telegram_rag --db demo.sqlite import fixtures/team.jsonl
 python -m telegram_rag --db demo.sqlite import fixtures/team.jsonl
+python -m telegram_rag --db demo.sqlite index -- -1001
 python -m unittest discover -s tests -v
 ```
 
@@ -20,7 +21,11 @@ uses SQLite and the compound key (chat ID, message ID). Per-chat cursors
 record the highest imported ID. Out-of-order records are accepted; conflicting
 re-imports fail atomically. Timestamps are normalized to UTC.
 
-Next: chunking, retrieval, citations, reranking, evaluation and an offline bot
+The index subdivides messages into bounded chunks with exact source offsets,
+stable IDs, chat scope and reproducible rebuilding. No embeddings are generated
+yet.
+
+Next: retrieval, citations, reranking, evaluation and an offline bot
 adapter with explicit user/chat authorization. A real Telegram adapter and
 external model API are separate integration decisions requiring authorized
 data, applicable terms, and secure credentials. No private chat exports,
