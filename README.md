@@ -1,2 +1,27 @@
-# telegram-rag
-Offline chat-history retrieval demo with synthetic data and source citations.
+# Telegram RAG
+
+An offline chat-history retrieval demo. The public fixture contains original,
+fictional messages, including a release decision, a later correction, and a
+distractor in another chat. No real Telegram account or messages are used.
+This project is not affiliated with Telegram.
+
+## Quickstart
+
+Python 3.11+; no dependencies for the current import demo.
+
+```sh
+python -m telegram_rag --db demo.sqlite import fixtures/team.jsonl
+python -m telegram_rag --db demo.sqlite import fixtures/team.jsonl
+python -m unittest discover -s tests -v
+```
+
+The first command imports six messages; the second imports zero. The archive
+uses SQLite and the compound key (chat ID, message ID). Per-chat cursors
+record the highest imported ID. Out-of-order records are accepted; conflicting
+re-imports fail atomically. Timestamps are normalized to UTC.
+
+Next: chunking, retrieval, citations, reranking, evaluation and an offline bot
+adapter with explicit user/chat authorization. A real Telegram adapter and
+external model API are separate integration decisions requiring authorized
+data, applicable terms, and secure credentials. No private chat exports,
+session files, or API tokens should be committed.

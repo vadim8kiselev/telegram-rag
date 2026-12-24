@@ -1,0 +1,6 @@
+{"chat_id":-1001,"message_id":1,"sender_id":101,"sent_at":"2026-05-04T09:00:00Z","text":"Release ORCHID-17 is planned for Friday. We still need a smoke test."}
+{"chat_id":-1001,"message_id":2,"sender_id":102,"sent_at":"2026-05-05T12:30:00Z","text":"Корректировка ORCHID-17: переносим релиз на понедельник, потому что smoke test failed on checkout."}
+{"chat_id":-1001,"message_id":3,"sender_id":101,"sent_at":"2026-05-06T10:00:00Z","text":"Confirmed: ORCHID-17 release is Monday after the failed checkout smoke test, not Friday."}
+{"chat_id":-1001,"message_id":4,"sender_id":103,"sent_at":"2026-05-06T11:00:00Z","text":"The catalog cache will be warmed before the rollout. This does not change the schedule."}
+{"chat_id":-1002,"message_id":1,"sender_id":201,"sent_at":"2026-05-07T10:00:00Z","text":"ORCHID-17 private rehearsal moves to Tuesday because of a vendor demo."}
+{"chat_id":-1002,"message_id":2,"sender_id":202,"sent_at":"2026-05-07T11:00:00Z","text":"Our rehearsal uses test credentials and no real accounts."}
