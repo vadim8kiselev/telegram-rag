@@ -13,6 +13,8 @@ Python 3.11+; no dependencies for the current import demo.
 python -m telegram_rag --db demo.sqlite import fixtures/team.jsonl
 python -m telegram_rag --db demo.sqlite import fixtures/team.jsonl
 python -m telegram_rag --db demo.sqlite index -- -1001
+python -m telegram_rag --db demo.sqlite embed -- -1001
+python -m telegram_rag --db demo.sqlite search --user-id 101 --chat-id=-1001 "ORCHID-17 release Monday"
 python -m unittest discover -s tests -v
 ```
 
@@ -22,10 +24,15 @@ record the highest imported ID. Out-of-order records are accepted; conflicting
 re-imports fail atomically. Timestamps are normalized to UTC.
 
 The index subdivides messages into bounded chunks with exact source offsets,
-stable IDs, chat scope and reproducible rebuilding. No embeddings are generated
-yet.
+stable IDs, chat scope and reproducible rebuilding. The offline embedding
+provider is a deterministic hashed lexical baseline with a small bilingual
+glossary; it is not a learned or OpenAI model. Search uses cosine similarity
+and returns source message IDs and offsets. A low-score query yields no hits.
+Vector rebuilding is explicit; old vectors are deleted when chunks change.
+The CLI has fictional user/chat grants and denies other combinations before
+query embedding. Real bot authentication is not implemented.
 
-Next: retrieval, citations, reranking, evaluation and an offline bot
+Next: reranking, evaluation, a model adapter and an offline bot
 adapter with explicit user/chat authorization. A real Telegram adapter and
 external model API are separate integration decisions requiring authorized
 data, applicable terms, and secure credentials. No private chat exports,
