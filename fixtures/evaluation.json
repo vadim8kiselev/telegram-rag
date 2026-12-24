@@ -1,0 +1,7 @@
+[
+  {"user_id":101,"chat_id":-1001,"query":"When did we move the release, and why?","relevant":[2,3]},
+  {"user_id":101,"chat_id":-1001,"query":"Когда перенесли релиз ORCHID-17 на понедельник?","relevant":[2,3]},
+  {"user_id":101,"chat_id":-1001,"query":"ORCHID-17","relevant":[1,2,3]},
+  {"user_id":201,"chat_id":-1002,"query":"vendor rehearsal Tuesday","relevant":[1]},
+  {"user_id":101,"chat_id":-1001,"query":"aquarium penguin","relevant":[]}
+]

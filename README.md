@@ -32,7 +32,23 @@ Vector rebuilding is explicit; old vectors are deleted when chunks change.
 The CLI has fictional user/chat grants and denies other combinations before
 query embedding. Real bot authentication is not implemented.
 
-Next: reranking, evaluation, a model adapter and an offline bot
+## Ranking evaluation
+
+```sh
+python -m telegram_rag --db demo.sqlite index -- -1002
+python -m telegram_rag --db demo.sqlite embed -- -1002
+python -m telegram_rag --db demo.sqlite search --user-id 101 --chat-id=-1001 --rerank "When did we move the release, and why?"
+python -m telegram_rag --db demo.sqlite evaluate fixtures/evaluation.json
+```
+
+Reranking combines cosine score, exact term coverage and a small recency boost
+for time-sensitive queries. The fictional evaluation reports recall@3, MRR@3
+and abstention on a labeled unknown query. On the five-question fixture both
+baseline and reranked results scored 1.0 on all three metrics; the fixture is
+too small to conclude that reranking improves real-world retrieval quality.
+The reranker filters candidates lacking any exact normalized term overlap.
+
+Next: a model adapter and an offline bot
 adapter with explicit user/chat authorization. A real Telegram adapter and
 external model API are separate integration decisions requiring authorized
 data, applicable terms, and secure credentials. No private chat exports,
