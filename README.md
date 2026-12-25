@@ -48,8 +48,21 @@ baseline and reranked results scored 1.0 on all three metrics; the fixture is
 too small to conclude that reranking improves real-world retrieval quality.
 The reranker filters candidates lacking any exact normalized term overlap.
 
-Next: a model adapter and an offline bot
-adapter with explicit user/chat authorization. A real Telegram adapter and
+## Embedding adapter
+
+`OpenAIEmbeddings` accepts a callable matching the OpenAI SDK's
+`client.embeddings.create` method. Model and vector dimensions are included
+in its index identity. It validates response shape/values and rejects text
+transfer by default. The offline CLI still uses `HashEmbeddings`; it never
+constructs an API client or reads an API key. Unit tests exercise the adapter
+with simulated responses, errors, and chat-scoped retrieval.
+
+An integration that supplies a real client must separately authorize the
+data transfer and spending, manage the credentials securely, and establish
+per-chat permission before rebuilding externally. The adapter's explicit
+opt-in is not a substitute for those checks.
+
+Next: an offline bot adapter with explicit user/chat authorization. A real Telegram adapter and
 external model API are separate integration decisions requiring authorized
 data, applicable terms, and secure credentials. No private chat exports,
 session files, or API tokens should be committed.
